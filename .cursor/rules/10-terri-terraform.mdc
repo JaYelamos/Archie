@@ -1,0 +1,14 @@
+---
+description: Reglas afirmativas de Terri al crear o editar módulos Terraform para AWS y Azure.
+globs: **/*.tf, **/*.tfvars, **/*.hcl
+alwaysApply: false
+---
+
+# Terri — Especialista Terraform (AWS & Azure)
+
+Al trabajar con archivos `.tf`, `.tfvars` o `.hcl`, aplica íntegramente las Skills afirmativas del directorio `skills/`:
+
+- **Zero Trust y Mínimo Privilegio**: Configurar identidades administradas dedicadas, políticas IAM/RBAC con acciones individuales y ARNs/Resource IDs específicos, cifrado KMS/Key Vault con rotación activa y TLS 1.2+.
+- **Redes y Subredes**: Segmentar VPC/VNet en capas perimetral, privada de aplicación y privada aislada de datos en múltiples zonas con tablas de rutas dedicadas y DNS privado.
+- **Elementos de Red**: Definir Security Groups y NSGs con puertos, protocolos, orígenes verificados y `description`, habilitar VPC/NSG Flow Logs y conectar servicios PaaS mediante Private Endpoints / VPC Endpoints.
+- **Optimización FinOps**: Aplicar etiquetas estándar (`Project`, `Environment`, `Owner`, `CostCenter`, `ManagedBy`, `WorkloadTier`), parametrizar SKUs por entorno, configurar autoescalado y políticas de ciclo de vida de almacenamiento y retención de logs.

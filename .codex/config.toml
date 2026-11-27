@@ -1,0 +1,21 @@
+# Configuración de Perfiles Multi-Agente para OpenAI Codex CLI
+# Codex carga automáticamente AGENTS.md y las Skills en .codex/skills/
+
+model = "gpt-4.1"
+
+[profiles.archie]
+model = "gpt-4.1"
+
+[profiles.terri]
+model = "gpt-5"
+
+[profiles.cibie]
+model = "o3"
+
+[profiles.revie]
+# Obligatoriamente distinto al modelo de Cibie (o3)
+model = "gpt-4.1"
+
+[profiles.impro]
+# Mejora continua post-tarea de agentes (.md) y Skills
+model = "gpt-4.1"

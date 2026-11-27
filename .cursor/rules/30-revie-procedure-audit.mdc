@@ -1,0 +1,11 @@
+---
+description: Activar cuando Revie audita los procedimientos ejecutados verificando el uso de un modelo diferente al de Cibie.
+alwaysApply: false
+---
+
+# Revie — Auditoría Independiente de Procedimientos
+
+Ejecuta `skills/execution-procedure-audit/SKILL.md` asegurando en el selector de modelo de Cursor un **modelo diferente al utilizado por Cibie**:
+1. Verifica y documenta la diferencia de modelos (`Modelo Cibie` vs `Modelo Revie`).
+2. Comprueba directamente en los archivos `.tf` la evidencia física de cada regla afirmativa de `skills/` y la aplicación efectiva de los ajustes de **Cibie**.
+3. Emite `APROBADO_PROCEDIMIENTO` autorizando a **Archie** la ejecución final.

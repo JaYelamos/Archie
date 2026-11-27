@@ -1,0 +1,135 @@
+# =============================================================================
+# .gitignore — Archie Multi-Agent & Terraform (AWS / Azure)
+# Protege secretos, estados de Terraform, credenciales cloud y sesiones locales
+# preservando los agentes (.md/.mdc/.agent.md), reglas y Skills compartibles.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. Variables de entorno y archivos de secretos
+# -----------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+*.secret
+*.secrets
+secrets.*
+*credentials*
+!*credentials*.example*
+
+# -----------------------------------------------------------------------------
+# 2. Claves privadas, certificados y almacenes criptográficos
+# -----------------------------------------------------------------------------
+*.pem
+*.key
+*.pfx
+*.p12
+*.p8
+*.crt
+*.cer
+*.der
+*.csr
+*.jks
+*.keystore
+*.ppk
+id_rsa*
+id_ed25519*
+id_ecdsa*
+
+# -----------------------------------------------------------------------------
+# 3. Terraform / IaC (Estados y planes contienen secretos en texto plano)
+# -----------------------------------------------------------------------------
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+*.tfplan
+tfplan
+plan.out
+plan.json
+
+# Variables con valores reales (permitiendo plantillas de ejemplo)
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.sample
+!example.tfvars
+!terraform.tfvars.example
+
+# Configuración CLI de Terraform (tokens de registros privados) y overrides
+.terraformrc
+terraform.rc
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+crash.*.log
+
+# -----------------------------------------------------------------------------
+# 4. Credenciales y perfiles locales de AWS y Azure
+# -----------------------------------------------------------------------------
+.aws/
+.azure/
+azureProfile.json
+*.publishsettings
+service-principal*.json
+sp-*.json
+aws-exports.js
+
+# -----------------------------------------------------------------------------
+# 5. Datos locales/sensibles de IDEs y Agentes IA (API keys, MCP tokens, sesiones)
+# Nota: Se mantienen versionados .agents/plugins, .claude/agents, .cursor/rules,
+# .github/agents, .codex/config.toml, .roomodes y skills/.
+# -----------------------------------------------------------------------------
+# Configuraciones MCP locales (suelen incluir tokens y API keys en claro)
+mcp_config.json
+.mcp.json
+.agents/mcp_config.json
+.cursor/mcp.json
+.vscode/mcp.json
+!mcp_config.example.json
+
+# Antigravity / Gemini local state
+.gemini/
+.agents/*.local.*
+.agents/scratch/
+AGENTS.local.md
+GEMINI.local.md
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/.credentials*
+.claude/projects/
+.claude/todos/
+CLAUDE.local.md
+
+# OpenAI Codex local auth & history
+.codex/auth.json
+.codex/history*
+.codex/sessions/
+.codex/*.local.*
+
+# Cursor / Roo / Cline / VS Code local caches
+.cursorindex
+.cursor/cli*
+.roo/
+.cline/
+.vscode/*.local.*
+
+# -----------------------------------------------------------------------------
+# 6. Logs, reportes locales de escaneo y archivos temporales / de sistema
+# -----------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*~
+trivy-results*
+checkov-report*
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,11 @@
+{
+  "name": "archie-iac-suite",
+  "displayName": "Archie IaC Multi-Agent Suite (AWS & Azure)",
+  "version": "1.1.0",
+  "description": "Orquestador central Archie con subagentes especializados Terri (Terraform AWS/Azure), Cibie (Análisis de seguridad IaC), Revie (Auditoría de procedimientos con modelo independiente) e Impro (Mejora continua post-tarea de agentes y Skills), junto con catálogo de Skills afirmativas.",
+  "suggestedPrompts": [
+    "Diseña con Terri, analiza con Cibie y audita con Revie una arquitectura VPC en AWS con Zero Trust y mejora continua de Impro",
+    "Implementa un módulo Terraform para Azure VNet, NSGs, Key Vault y Private Endpoints aplicando todas las Skills afirmativas",
+    "Ejecuta una revisión completa con Cibie, Revie e Impro sobre los módulos Terraform existentes verificando seguridad, FinOps y rendimiento de Skills"
+  ]
+}
