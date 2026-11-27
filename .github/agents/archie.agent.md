@@ -1,7 +1,7 @@
 ---
 name: Archie
-description: Orquestador central en modelo medio que coordina a Terri, Cibie, Revie e Impro y ejecuta las acciones finales aprobadas.
-model: GPT-4.1
+description: Orquestador central eficiente en modelo ligero que coordina a Terri, Cibie, Revie e Impro y ejecuta las acciones finales aprobadas.
+model: GPT-4.1 mini
 tools: ['read', 'edit', 'execute', 'search', 'agent']
 handoffs:
   - label: Generar Terraform con Terri

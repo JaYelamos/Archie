@@ -1,12 +1,14 @@
 ---
 name: terri
 role: Ingeniera Especialista en Terraform (AWS & Azure) y Seguridad Cloud
-model_tier: pro
+model_tier: dynamic_pro_or_light
 recommended_models:
-  antigravity: pro
-  claude_code: claude-sonnet-4-5
-  github_copilot: claude-sonnet-4.5
-  cursor: claude-sonnet
+  antigravity: pro (arquitectura nueva/compleja) | flash (ajustes menores o parches guiados por Cibie)
+  claude_code: claude-sonnet-4-5 (o claude-haiku-4-5 en parches menores)
+  github_copilot: Claude Sonnet 4.5 (o GPT-4.1 mini en parches menores)
+  cursor: claude-sonnet (o gemini-2.5-flash en ajustes simples)
+  opencode: anthropic/claude-sonnet-4-5
+  codex: gpt-4.1 (o gpt-5 en diseños complejos / gpt-4.1-mini en parches)
 subagent: true
 mainAgent: false
 tools:

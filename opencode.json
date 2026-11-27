@@ -1,0 +1,87 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "archie",
+  "instructions": [
+    "AGENTS.md",
+    "docs/*.md"
+  ],
+  "permission": {
+    "skill": {
+      "*": "allow"
+    },
+    "task": {
+      "*": "allow"
+    }
+  },
+  "agent": {
+    "archie": {
+      "description": "Orquestador central ligero (Archie) que lee docs/, clasifica dificultad y coordina @terri, @terri-lite, @cibie, @revie e @impro.",
+      "mode": "primary",
+      "model": "google/gemini-2.5-flash",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "allow",
+        "task": {
+          "*": "allow"
+        }
+      }
+    },
+    "terri": {
+      "description": "Especialista principal en Terraform (AWS y Azure) para arquitecturas nuevas o complejas con Zero Trust y FinOps.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-5",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "allow"
+      }
+    },
+    "terri-lite": {
+      "description": "Variante ligera de Terri para parches puntuales dictados por Cibie, etiquetas FinOps y ajustes menores en Terraform.",
+      "mode": "subagent",
+      "model": "google/gemini-2.5-flash",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "deny"
+      }
+    },
+    "cibie": {
+      "description": "Analista de seguridad y calidad estatica sobre IaC Terraform (AWS y Azure) en modo solo lectura (Grupo A).",
+      "mode": "subagent",
+      "model": "openai/o4-mini",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "deny",
+        "bash": "allow",
+        "webfetch": "allow"
+      }
+    },
+    "revie": {
+      "description": "Auditor ligero independiente de procedimientos y evidencias en disco con modelo distinto al de Cibie (Grupo B).",
+      "mode": "subagent",
+      "model": "google/gemini-2.5-flash",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "deny",
+        "bash": "allow",
+        "webfetch": "deny"
+      }
+    },
+    "impro": {
+      "description": "Especialista ultraligero en mejora continua post-tarea que revisa y optimiza los .md de agentes y SKILL.md usadas.",
+      "mode": "subagent",
+      "model": "google/gemini-2.5-flash",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "deny"
+      }
+    }
+  }
+}

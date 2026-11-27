@@ -74,3 +74,23 @@ if [[ "${IDE}" == "all" || "${IDE}" == "codex" ]]; then
   done
   echo "[OK] OpenAI Codex configurado en ${TARGET_ROOT}/.codex"
 fi
+
+if [[ "${IDE}" == "all" || "${IDE}" == "opencode" ]]; then
+  if [[ "${SOURCE_ROOT}" != "${TARGET_ROOT}" ]]; then
+    cp -f "${SOURCE_ROOT}/opencode.json" "${TARGET_ROOT}/opencode.json"
+    rm -rf "${TARGET_ROOT}/.opencode/agent" "${TARGET_ROOT}/.opencode/agents"
+    mkdir -p "${TARGET_ROOT}/.opencode/agents"
+    cp -f "${SOURCE_ROOT}/.opencode/agents/"*.md "${TARGET_ROOT}/.opencode/agents/"
+  else
+    mkdir -p "${TARGET_ROOT}/.opencode/agents"
+  fi
+  rm -rf "${TARGET_ROOT}/.opencode/skills"
+  mkdir -p "${TARGET_ROOT}/.opencode/skills"
+  for d in "${SOURCE_ROOT}/skills/"*/; do
+    sname="$(basename "${d}")"
+    [[ "${sname}" == "_template" ]] && continue
+    cp -R "${d}" "${TARGET_ROOT}/.opencode/skills/${sname}"
+  done
+  OC_AGENTS="$(for f in "${TARGET_ROOT}/.opencode/agents/"*.md; do basename "${f}" .md; done | tr '\n' ' ' | sed 's/ $//')"
+  echo "[OK] OpenCode configurado en ${TARGET_ROOT}/.opencode (agentes: ${OC_AGENTS})"
+fi

@@ -1,7 +1,7 @@
 ---
 name: Impro
 description: Subagente de mejora continua que revisa tras cada tarea si conviene optimizar el .md del agente ejecutado o las Skills usadas para evitar errores y mejorar el rendimiento.
-model: GPT-4.1
+model: GPT-4.1 mini
 tools: ['read', 'edit', 'execute', 'search']
 handoffs:
   - label: Devolver control a Archie tras revisión de mejora

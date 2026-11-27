@@ -1,21 +1,28 @@
-# Configuración de Perfiles Multi-Agente para OpenAI Codex CLI
+# Configuración de Perfiles Multi-Agente Optimizada en Coste para OpenAI Codex CLI
 # Codex carga automáticamente AGENTS.md y las Skills en .codex/skills/
 
-model = "gpt-4.1"
+model = "gpt-4.1-mini"
 
 [profiles.archie]
-model = "gpt-4.1"
+# Orquestación ligera y enrutamiento sin sobrecoste
+model = "gpt-4.1-mini"
 
 [profiles.terri]
-model = "gpt-5"
+# Ingeniería Terraform principal (usar gpt-5 en diseños muy complejos o gpt-4.1-mini en parches menores)
+model = "gpt-4.1"
+
+[profiles.terri-lite]
+# Perfil económico para ajustes de etiquetas, variables o parches dictados por Cibie
+model = "gpt-4.1-mini"
 
 [profiles.cibie]
-model = "o3"
+# Razonamiento analítico de seguridad IaC con coste optimizado (Grupo A)
+model = "o4-mini"
 
 [profiles.revie]
-# Obligatoriamente distinto al modelo de Cibie (o3)
-model = "gpt-4.1"
+# Checklist procedimental económico y obligatoriamente distinto al modelo de Cibie (o4-mini)
+model = "gpt-4.1-mini"
 
 [profiles.impro]
-# Mejora continua post-tarea de agentes (.md) y Skills
-model = "gpt-4.1"
+# Triaje post-tarea ultraligero de agentes (.md) y Skills
+model = "gpt-4.1-mini"

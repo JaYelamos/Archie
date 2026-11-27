@@ -6,23 +6,23 @@ Este repositorio implementa una arquitectura multi-agente coordinada por **Archi
 
 ## 1. Topología de Agentes y Diversidad de Modelos
 
-| Agente | Rol | Responsabilidad Principal | Perfil de Modelo Requerido | Permisos de Escritura |
+| Agente | Rol | Responsabilidad Principal | Perfil de Modelo Optimizado (Coste/Rendimiento) | Permisos de Escritura |
 | :--- | :--- | :--- | :--- | :--- |
-| **Archie** | Orquestador Central | Recibe la petición del usuario, planifica las fases, delega en los subagentes especializados y ejecuta las acciones finales aprobadas. | **Modelo Medio / Equilibrado** (ej. Gemini Medium / Flash, Claude Sonnet, GPT-4.1) | Lectura, escritura controlada y ejecución de comandos aprobados |
-| **Terri** | Especialista IaC (Terraform AWS & Azure) | Genera y refactoriza módulos y configuraciones de Terraform aplicando Zero Trust, Least Privilege, seguridad en redes/subredes, endurecimiento de elementos de red y optimización FinOps. | **Modelo de Ingeniería / Pro** (`pro` o `inherit`) | Lectura y escritura sobre archivos `.tf`, `.tfvars`, `.hcl` |
-| **Cibie** | Analista de Seguridad y Calidad IaC | Ejecuta análisis estático, arquitectónico y de seguridad sobre el código Terraform generado para verificar su corrección técnica y postura defensiva. | **Modelo Analítico Profundo — Grupo A** (ej. `pro` en Antigravity, `opus` en Claude, `o3` en OpenAI) | Solo lectura y ejecución de herramientas de análisis (`validate`, `tflint`, `trivy`, `checkov`) |
-| **Revie** | Revisor de Procedimientos y Auditoría | Audita que las tareas ejecutadas cumplan íntegramente los procedimientos, el flujo de trabajo y todas las Skills aplicables. | **Modelo Independiente — Grupo B (OBLIGATORIAMENTE DIFERENTE al de Cibie)** (ej. `flash` en Antigravity si Cibie usa `pro`; `sonnet` si Cibie usa `opus`) | Solo lectura e inspección de evidencias |
-| **Impro** | Especialista en Mejora Continua de Agentes y Skills | Revisa tras cada tarea ejecutada por un subagente si es necesario optimizar el `.md` de ese agente o las `SKILL.md` usadas para prevenir errores, fluidificar interacciones y mejorar el rendimiento. | **Modelo Ágil / Analítico** (ej. `flash` o `pro` en Antigravity, `sonnet` en Claude, `GPT-4.1` en Copilot/Codex) | Lectura y edición controlada sobre `agents/*.md`, adaptadores IDE y `skills/*/SKILL.md` |
+| **Archie** | Orquestador Central | Clasifica la dificultad de la petición, lee índices de `docs/`, enruta a subagentes sin volcar código `.tf` pesado en su contexto y ejecuta acciones finales. | **Modelo Ligero-Equilibrado** (`Gemini Flash` en Antigravity, `haiku`/`sonnet` en Claude, `GPT-4.1 mini` en Copilot/Codex, `gemini-2.5-flash` en OpenCode) | Lectura ligera, escritura controlada y comandos finales |
+| **Terri** | Especialista IaC (Terraform AWS & Azure) | Genera y refactoriza módulos Terraform aplicando Zero Trust, Least Privilege, redes/subredes, elementos de red y FinOps. | **Dinámico según dificultad**: **Avanzado** (`pro` / `sonnet` / `gpt-5`) en arquitecturas nuevas o complejas; **Ligero** (`flash` / `haiku` / `gpt-4.1-mini`) en ajustes menores o parches ya detallados por Cibie | Lectura y escritura sobre archivos `.tf`, `.tfvars`, `.hcl` |
+| **Cibie** | Analista de Seguridad y Calidad IaC | Ejecuta análisis estático, arquitectónico y de seguridad sobre el código Terraform generado. | **Analítico — Grupo A**: `pro` en Antigravity (`flash` solo en re-chequeos triviales), `sonnet` en Claude (`opus` opcional en `prod`), `o4-mini` en Codex/OpenCode (`o3` en Copilot `prod`) | Solo lectura y ejecución de herramientas de análisis (`validate`, `tflint`, `trivy`, `checkov`) |
+| **Revie** | Revisor de Procedimientos y Auditoría | Verifica el checklist procedimental, evidencias `R-XX` en líneas exactas y cumplimiento de `docs/`. | **Ligero Independiente — Grupo B (OBLIGATORIAMENTE DIFERENTE al de Cibie)**: `flash` en Antigravity (`flash_lite` si Cibie usó `flash`), `haiku` en Claude, `Gemini 2.5 Flash` en Copilot/OpenCode, `gpt-4.1-mini` en Codex | Solo lectura e inspección de evidencias |
+| **Impro** | Especialista en Mejora Continua de Agentes y Skills | Triaje rápido post-tarea para detectar errores o fricciones; edita `.md` o `SKILL.md` solo cuando hay mejora real. | **Ultraligero**: `flash_lite` en Antigravity (escala a `flash` solo si requiere editar), `haiku` en Claude/OpenCode, `GPT-4.1 mini` en Copilot/Codex | Lectura y edición quirúrgica sobre `agents/*.md`, adaptadores IDE y `skills/*/SKILL.md` |
 
-### Regla Estricta de Separación Cognitiva (`Cibie` vs `Revie`)
+### Reglas de Separación Cognitiva (`Cibie != Revie`) y Optimización de Costes FinOps IA
 
-1. Invocar siempre a **Cibie** y a **Revie** asignándoles modelos de inferencia distintos entre sí.
-2. En **Antigravity IDE**, cuando **Archie** opera sobre un modelo medio:
-   - Invocar a `terri` mediante `invoke_subagent` con `Model: "pro"` (o `"inherit"`).
-   - Invocar a `cibie` mediante `invoke_subagent` con `Model: "pro"`.
-   - Invocar a `revie` mediante `invoke_subagent` con `Model: "flash"` (garantizando un modelo distinto al utilizado por `cibie`).
-   - Invocar a `impro` mediante `invoke_subagent` con `Model: "flash"` (o `"pro"` si se requiere refactorización estructural) después de cada ejecución de `terri`, `cibie` y `revie`.
-3. Registrar explícitamente en el acta de orquestación qué modelo ejecutó **Cibie**, qué modelo ejecutó **Revie** y los dictámenes post-tarea de **Impro**.
+1. **Separación Cognitiva Estricta**: Invocar siempre a **Cibie** y a **Revie** asignándoles modelos de inferencia distintos entre sí.
+2. **Enrutamiento Dinámico por Dificultad (Antigravity IDE)**:
+   - **Tareas Complejas** (módulos nuevos, diseño multi-subred, IAM/RBAC, KMS/Key Vault): invocar `terri` con `Model: "pro"`, `cibie` con `Model: "pro"` y `revie` con `Model: "flash"`.
+   - **Tareas Ligeras o Iteraciones de Parche** (etiquetas, variables, outputs o aplicar bloques HCL exactos ya dictados por `cibie`): invocar `terri` con `Model: "flash"`, `cibie` con `Model: "flash"` y `revie` con `Model: "flash_lite"` (manteniendo `cibie != revie`).
+   - **Mejora Continua Económica (`impro`)**: invocar siempre `impro` en modo triaje con **`Model: "flash_lite"`**; escalar a `"flash"` únicamente si detecta un error que requiera refactorizar un archivo `.md` o `SKILL.md`.
+3. **Ahorro de Contexto en el Orquestador (`Archie`)**: **Archie** pasa rutas de archivos (`docs/*`, `*.tf`) a los subagentes evitando volcar el código completo de los `.tf` en su propio contexto principal.
+4. Registrar explícitamente en el acta de orquestación qué modelo ejecutó **Cibie**, qué modelo ejecutó **Revie** y los dictámenes post-tarea de **Impro**.
 
 ---
 

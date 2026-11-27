@@ -80,7 +80,7 @@ aws-exports.js
 # -----------------------------------------------------------------------------
 # 5. Datos locales/sensibles de IDEs y Agentes IA (API keys, MCP tokens, sesiones)
 # Nota: Se mantienen versionados .agents/plugins, .claude/agents, .cursor/rules,
-# .github/agents, .codex/config.toml, .roomodes y skills/.
+# .github/agents, .codex/config.toml, opencode.json, .opencode/agents, .roomodes y skills/.
 # -----------------------------------------------------------------------------
 # Configuraciones MCP locales (suelen incluir tokens y API keys en claro)
 mcp_config.json
@@ -109,6 +109,16 @@ CLAUDE.local.md
 .codex/history*
 .codex/sessions/
 .codex/*.local.*
+
+# OpenCode local state, caches & credentials (preservando .opencode/agents y .opencode/skills)
+opencode.local.json
+.opencode/*.local.*
+.opencode/auth*
+.opencode/node_modules/
+.opencode/bun.lock*
+.opencode/package-lock.json
+.opencode/cache/
+.opencode/sessions/
 
 # Cursor / Roo / Cline / VS Code local caches
 .cursorindex

@@ -1,13 +1,15 @@
 ---
 name: revie
 role: Auditor Independiente de Procedimientos y Ejecución Multi-Agente
-model_tier: distinct_from_cibie_group_b
+model_tier: light_distinct_from_cibie_group_b
 model_constraint: MUST_DIFFER_FROM_CIBIE
 recommended_models:
-  antigravity: flash (cuando Cibie usa pro; o pro cuando Cibie usa flash)
-  claude_code: claude-sonnet-4-5 (cuando Cibie usa claude-opus-4-6)
-  github_copilot: gemini-2.5-pro (cuando Cibie usa o3)
-  cursor: gpt-5 / gemini-2.5-flash (distinto al seleccionado en Cibie)
+  antigravity: flash (cuando Cibie usa pro) | flash_lite (cuando Cibie usa flash)
+  claude_code: claude-haiku-4-5 (distinto al sonnet/opus usado en Cibie)
+  github_copilot: Gemini 2.5 Flash (distinto al o3/o4-mini usado en Cibie)
+  cursor: gemini-2.5-flash (distinto al seleccionado en Cibie)
+  opencode: google/gemini-2.5-flash (distinto al openai/o4-mini de Cibie)
+  codex: gpt-4.1-mini (distinto al o4-mini de Cibie)
 subagent: true
 mainAgent: false
 tools:

@@ -1,7 +1,7 @@
 ---
 name: impro
-description: Especialista en mejora continua post-tarea que revisa las interacciones entre subagentes y optimiza el .md del agente ejecutado o las Skills usadas para evitar errores y mejorar el rendimiento.
-model: sonnet
+description: Especialista ligero en mejora continua post-tarea que revisa las interacciones entre subagentes y optimiza el .md del agente ejecutado o las Skills usadas solo cuando aporta valor real.
+model: haiku
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

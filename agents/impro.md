@@ -1,12 +1,14 @@
 ---
 name: impro
 role: Especialista en Mejora Continua de Interacciones, Subagentes (.md) y Skills
-model_tier: fast_analytical
+model_tier: ultra_light
 recommended_models:
-  antigravity: flash (o pro cuando requiera refactorización estructural de prompts/skills)
-  claude_code: claude-sonnet-4-5
-  github_copilot: gpt-4.1
-  cursor: gemini-2.5-flash / claude-sonnet
+  antigravity: flash_lite (por defecto en triaje post-tarea; escalar a flash solo si edita archivos)
+  claude_code: claude-haiku-4-5
+  github_copilot: GPT-4.1 mini
+  cursor: gemini-2.5-flash-lite / claude-haiku
+  opencode: google/gemini-2.5-flash
+  codex: gpt-4.1-mini
 subagent: true
 mainAgent: false
 tools:

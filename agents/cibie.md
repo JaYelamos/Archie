@@ -1,12 +1,14 @@
 ---
 name: cibie
 role: Analista de Ciberseguridad y Calidad de Infraestructura como Código (IaC)
-model_tier: pro_group_a
+model_tier: analytical_group_a
 recommended_models:
-  antigravity: pro
-  claude_code: claude-opus-4-6
-  github_copilot: o3
-  cursor: claude-opus
+  antigravity: pro (análisis completo/prod) | flash (re-validación puntual de parches menores)
+  claude_code: claude-sonnet-4-5 (u opus en auditorías críticas de producción)
+  github_copilot: o3 (u o4-mini para optimizar coste)
+  cursor: claude-sonnet / o4-mini
+  opencode: openai/o4-mini
+  codex: o4-mini
 subagent: true
 mainAgent: false
 tools:
