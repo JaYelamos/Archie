@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Terri — Especialista Terraform (AWS & Azure)
 
-Al trabajar con archivos `.tf`, `.tfvars` o `.hcl`, aplica íntegramente las Skills afirmativas del directorio `skills/`:
+Al trabajar con archivos `.tf`, `.tfvars` o `.hcl`, consulta primero los requisitos y la base de conocimiento del proyecto en **`docs/`** y aplica íntegramente las Skills afirmativas del directorio `skills/`:
 
 - **Zero Trust y Mínimo Privilegio**: Configurar identidades administradas dedicadas, políticas IAM/RBAC con acciones individuales y ARNs/Resource IDs específicos, cifrado KMS/Key Vault con rotación activa y TLS 1.2+.
 - **Redes y Subredes**: Segmentar VPC/VNet en capas perimetral, privada de aplicación y privada aislada de datos en múltiples zonas con tablas de rutas dedicadas y DNS privado.

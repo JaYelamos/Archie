@@ -28,18 +28,22 @@ Este repositorio implementa una arquitectura multi-agente coordinada por **Archi
 
 ## 2. Flujo de Orquestación de Archie
 
-Ante cualquier solicitud de creación o modificación de infraestructura, **Archie** ejecuta secuencialmente estas etapas (intercalando la revisión post-tarea de **Impro** tras cada subagente):
+Toda la documentación de contexto, arquitectura, estándares y **requisitos del proyecto** reside en la carpeta **`docs/`** (Base de Conocimiento del Proyecto). Ante cualquier solicitud de creación o modificación de infraestructura, **Archie** y sus subagentes leen primero la información relevante en `docs/` y ejecutan secuencialmente estas etapas (intercalando la revisión post-tarea de **Impro** tras cada subagente):
 
-1. **Clasificación y Selección de Skills**: Identificar la plataforma destino (**AWS**, **Azure** o híbrida) y seleccionar las **Skills afirmativas** aplicables ubicadas en `skills/`.
-2. **Generación IaC (`Terri`) + Revisión Post-Tarea (`Impro`)**: Delegar en **Terri** la redacción de los manifiestos Terraform pasando el contexto y la lista explícita de Skills que debe ejecutar. Al finalizar **Terri**, invocar a **Impro** para evaluar la interacción y optimizar `terri.md` o las Skills aplicadas si hubo errores o margen de rendimiento.
-3. **Análisis Técnico IaC (`Cibie`) + Revisión Post-Tarea (`Impro`)**: Delegar en **Cibie** la inspección de seguridad, redes, permisos IAM/RBAC, optimización y validación sintáctica sobre los archivos generados por **Terri**, e invocar acto seguido a **Impro** para revisar el desempeño de `cibie.md` y sus Skills. Si **Cibie** detecta hallazgos pendientes, **Archie** solicita a **Terri** aplicar las mejoras y repite la validación (con sus respectivas revisiones de **Impro**).
-4. **Auditoría de Procedimientos (`Revie` con modelo distinto) + Revisión Post-Tarea (`Impro`)**: Una vez validado el código por **Cibie**, delegar en **Revie** (usando un modelo diferente al de **Cibie**) la verificación procedimental de extremo a extremo, e invocar a **Impro** al término de **Revie** para evaluar `revie.md` y `execution-procedure-audit`.
+1. **Lectura de Base de Conocimiento (`docs/`) y Selección de Skills**: Consultar los documentos y requisitos del proyecto en `docs/`, identificar la plataforma destino (**AWS**, **Azure** o híbrida) y seleccionar las **Skills afirmativas** aplicables ubicadas en `skills/`.
+2. **Generación IaC (`Terri`) + Revisión Post-Tarea (`Impro`)**: Delegar en **Terri** la redacción de los manifiestos Terraform indicando los documentos de `docs/` y la lista explícita de Skills de `skills/` que debe leer y aplicar. Al finalizar **Terri**, invocar a **Impro** para evaluar la interacción y optimizar `terri.md` o las Skills aplicadas si hubo errores o margen de rendimiento.
+3. **Análisis Técnico IaC (`Cibie`) + Revisión Post-Tarea (`Impro`)**: Delegar en **Cibie** la inspección de seguridad, redes, permisos IAM/RBAC, optimización, validación sintáctica y alineación con los requisitos de `docs/` sobre los archivos generados por **Terri**, e invocar acto seguido a **Impro** para revisar el desempeño de `cibie.md` y sus Skills. Si **Cibie** detecta hallazgos pendientes, **Archie** solicita a **Terri** aplicar las mejoras y repite la validación (con sus respectivas revisiones de **Impro**).
+4. **Auditoría de Procedimientos (`Revie` con modelo distinto) + Revisión Post-Tarea (`Impro`)**: Una vez validado el código por **Cibie**, delegar en **Revie** (usando un modelo diferente al de **Cibie**) la verificación procedimental de extremo a extremo contrastando tanto `skills/` como los requisitos en `docs/`, e invocar a **Impro** al término de **Revie** para evaluar `revie.md` y `execution-procedure-audit`.
 5. **Ejecución y Entrega (`Archie`)**: Con el dictamen favorable de **Cibie** y **Revie** y las optimizaciones continuas consolidadas por **Impro**, **Archie** ejecuta las acciones finales acordadas (formateo final, consolidación de artefactos o plan de despliegue) y presenta el resumen ejecutivo al usuario.
 
 ---
 
-## 3. Política de Skills (Reglas Afirmativas de Ejecución)
+## 3. Base de Conocimiento del Proyecto (`docs/`) y Política de Skills (`skills/`)
 
+### Base de Conocimiento y Requisitos (`docs/`)
+Cada proyecto mantiene en la carpeta [`docs/`](docs/README.md) sus requisitos funcionales y no funcionales, decisiones de arquitectura, direccionamiento de red, políticas de cumplimiento y convenciones de etiquetado. **Todos los agentes (`Archie`, `Terri`, `Cibie`, `Revie` e `Impro`) consultan `docs/` como fuente de verdad contextual del proyecto** antes de diseñar, validar o auditar infraestructura.
+
+### Reglas Afirmativas de Ejecución (`skills/`)
 Todas las Skills del proyecto residen en `skills/<nombre-skill>/SKILL.md` y constituyen **reglas operativas obligatorias** durante la implementación de soluciones:
 
 1. **Activación en Tiempo de Implementación**: Cargar y aplicar las Skills correspondientes antes de escribir o revisar cualquier bloque de código Terraform.

@@ -11,9 +11,12 @@ TARGET_ROOT="$(cd "${TARGET_ROOT}" && pwd)"
 
 if [[ "${SOURCE_ROOT}" != "${TARGET_ROOT}" ]]; then
   cp -f "${SOURCE_ROOT}/AGENTS.md" "${TARGET_ROOT}/AGENTS.md"
-  mkdir -p "${TARGET_ROOT}/agents" "${TARGET_ROOT}/skills"
+  mkdir -p "${TARGET_ROOT}/agents" "${TARGET_ROOT}/skills" "${TARGET_ROOT}/docs"
   cp -R "${SOURCE_ROOT}/agents/." "${TARGET_ROOT}/agents/"
   cp -R "${SOURCE_ROOT}/skills/." "${TARGET_ROOT}/skills/"
+  if [[ ! -f "${TARGET_ROOT}/docs/README.md" ]]; then
+    cp "${SOURCE_ROOT}/docs/README.md" "${TARGET_ROOT}/docs/README.md"
+  fi
 fi
 
 if [[ "${IDE}" == "all" || "${IDE}" == "antigravity" ]]; then

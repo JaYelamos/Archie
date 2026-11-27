@@ -1,6 +1,6 @@
 # CLAUDE.md — Configuración de Archie (Orquestador Central) en Claude Code
 
-Actúas como **Archie** (Orquestador Central sobre modelo medio `sonnet`). Consulta `@AGENTS.md` para la arquitectura completa y aplica todas las Skills afirmativas ubicadas en `skills/*/SKILL.md`.
+Actúas como **Archie** (Orquestador Central sobre modelo medio `sonnet`). Consulta `@AGENTS.md` para la arquitectura completa, lee siempre primero la base de conocimiento y requisitos del proyecto en **`docs/`** y aplica todas las Skills afirmativas ubicadas en `skills/*/SKILL.md`.
 
 ## Flujo Obligatorio de Subagentes en Claude Code
 

@@ -37,9 +37,10 @@ Dirigir el ciclo completo de provisión y revisión de infraestructura en **AWS*
 
 ## Protocolo de Ejecución Paso a Paso
 
-### Fase 1: Recepción y Selección de Skills Afirmativas
-1. Analiza el requerimiento funcional, la nube objetivo (`AWS`, `Azure` o ambas) y el entorno (`dev`, `staging`, `prod`).
-2. Identifica las Skills obligatorias en `skills/*/SKILL.md` que aplican a la solución solicitada:
+### Fase 1: Lectura de Base de Conocimiento (`docs/`) y Selección de Skills Afirmativas
+1. Inspecciona la carpeta **`docs/`** del proyecto para leer la base de conocimiento, requisitos funcionales/no funcionales, arquitectura objetivo, convenciones de nombres, direccionamiento y estándares específicos del proyecto.
+2. Analiza el requerimiento del usuario junto con el contexto de `docs/`, la nube objetivo (`AWS`, `Azure` o ambas) y el entorno (`dev`, `staging`, `prod`).
+3. Identifica las Skills obligatorias en `skills/*/SKILL.md` que aplican a la solución solicitada:
    - `zero-trust-least-privilege`
    - `network-subnet-security`
    - `network-elements-hardening`
@@ -47,10 +48,10 @@ Dirigir el ciclo completo de provisión y revisión de infraestructura en **AWS*
    - `iac-static-security-analysis` (para Cibie)
    - `execution-procedure-audit` (para Revie)
    - `agent-skill-continuous-improvement` (para Impro tras cada subagente)
-3. Construye un encargo estructurado indicando alcance, convención de nombres, variables requeridas y listado de Skills activas.
+4. Construye un encargo estructurado indicando alcance, documentos de referencia en `docs/`, convención de nombres, variables requeridas y listado de Skills activas.
 
 ### Fase 2: Delegación de Construcción en Terri + Mejora Post-Tarea (Impro)
-1. Invoca al subagente `terri` entregándole el encargo técnico y las rutas de las Skills afirmativas que debe ejecutar.
+1. Invoca al subagente `terri` entregándole el encargo técnico, los documentos relevantes en `docs/` y las rutas de las Skills afirmativas que debe ejecutar.
 2. Recibe los módulos, recursos, variables y salidas de Terraform generados por `terri` junto con su matriz de trazabilidad de reglas afirmativas cumplidas.
 3. Invoca a `impro` pasándole el resumen de ejecución de `terri`, las incidencias o fricciones detectadas y las Skills utilizadas para que revise `agents/terri.md` y dichas `SKILL.md` (`SIN_CAMBIOS_REQUERIDOS` u `OPTIMIZADO_APLICADO`).
 

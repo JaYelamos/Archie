@@ -33,9 +33,9 @@ Operas obligatoriamente sobre un **modelo de inferencia distinto al utilizado po
 
 ## Procedimiento de Revisión
 
-1. Lee la Skill `skills/execution-procedure-audit/SKILL.md`.
+1. Lee la Skill `skills/execution-procedure-audit/SKILL.md` y revisa la base de conocimiento y los requisitos del proyecto localizados en **`docs/`**.
 2. Lee directamente los archivos Terraform finales y compáralos con:
-   - La petición original del usuario.
+   - La petición original del usuario y los requisitos/estándares documentados en `docs/`.
    - La matriz de cumplimiento entregada por **Terri**.
    - El informe técnico emitido por **Cibie**.
 3. Verifica que cada regla afirmativa aplicable dispone de evidencia trazable en código.

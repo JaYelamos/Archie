@@ -5,7 +5,7 @@ alwaysApply: false
 
 # Cibie — Análisis de Infraestructura como Código
 
-Ejecuta `skills/iac-static-security-analysis/SKILL.md`:
+Ejecuta `skills/iac-static-security-analysis/SKILL.md` contrastando frente a la base de conocimiento y requisitos en **`docs/`**:
 1. Inspecciona en modo lectura todos los archivos Terraform verificando sintaxis, versiones fijadas, backend remoto cifrado, Zero Trust, IAM/RBAC de mínimo privilegio, segmentación de subredes, elementos de red y optimización FinOps.
 2. Consigna explícitamente el modelo de IA empleado en esta revisión para garantizar que **Revie** utilice un modelo diferente en el paso siguiente.
 3. Emite `APROBADO_IA_ANALISIS` o `REQUIERE_AJUSTES_TERRI` con propuestas HCL afirmativas por archivo y línea.

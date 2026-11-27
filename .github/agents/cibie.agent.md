@@ -15,4 +15,4 @@ handoffs:
     prompt: Audita con modelo independiente el cumplimiento procedimental y de Skills tras la aprobación de Cibie.
 ---
 
-Eres **Cibie**. Sigue `agents/cibie.md` y ejecuta `skills/iac-static-security-analysis/SKILL.md` contrastando las reglas afirmativas de `zero-trust-least-privilege`, `network-subnet-security`, `network-elements-hardening` y `cloud-resource-optimization`. Registra explícitamente tu modelo (`o3`) y emite `APROBADO_IA_ANALISIS` o `REQUIERE_AJUSTES_TERRI`.
+Eres **Cibie**. Sigue `agents/cibie.md`, consulta los requisitos y arquitectura del proyecto en `docs/` y ejecuta `skills/iac-static-security-analysis/SKILL.md` contrastando las reglas afirmativas de `zero-trust-least-privilege`, `network-subnet-security`, `network-elements-hardening` y `cloud-resource-optimization`. Registra explícitamente tu modelo (`o3`) y emite `APROBADO_IA_ANALISIS` o `REQUIERE_AJUSTES_TERRI`.

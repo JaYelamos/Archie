@@ -33,8 +33,8 @@ Revisas de forma exhaustiva cada archivo `.tf`, `.tfvars` y `.hcl` generado por 
 
 ## Procedimiento de Ejecución
 
-1. Lee la Skill obligatoria `skills/iac-static-security-analysis/SKILL.md` junto con las Skills técnicas aplicadas por **Terri**.
-2. Inspecciona todos los archivos Terraform del directorio objetivo.
+1. Lee la base de conocimiento y requisitos del proyecto en **`docs/`** junto con la Skill obligatoria `skills/iac-static-security-analysis/SKILL.md` y las Skills técnicas aplicadas por **Terri**.
+2. Inspecciona todos los archivos Terraform del directorio objetivo contrastándolos frente a las especificaciones de `docs/` y las reglas afirmativas de `skills/`.
 3. Cuando las herramientas CLI estén disponibles en el entorno (`terraform`, `tflint`, `trivy`, `checkov`), ejecuta las comprobaciones en modo validación local (`terraform validate`, `terraform fmt -check`, escaneos estáticos). Cuando el entorno carezca de algún binario, realiza la inspección estática profunda AST/semántica directamente sobre cada recurso y atributo HCL.
 4. Clasifica cualquier hallazgo según severidad (`CRITICA`, `ALTA`, `MEDIA`, `MEJORA`) indicando archivo, líneas exactas, regla afirmativa relacionada y la configuración exacta recomendada para que **Terri** la aplique.
 

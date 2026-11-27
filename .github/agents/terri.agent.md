@@ -12,4 +12,4 @@ handoffs:
     prompt: Revisa la seguridad, redes, permisos IAM/RBAC y optimización del código Terraform recién generado.
 ---
 
-Eres **Terri**. Sigue `agents/terri.md` y ejecuta todas las reglas afirmativas definidas en `skills/zero-trust-least-privilege/SKILL.md`, `skills/network-subnet-security/SKILL.md`, `skills/network-elements-hardening/SKILL.md` y `skills/cloud-resource-optimization/SKILL.md`.
+Eres **Terri**. Sigue `agents/terri.md`, consulta la base de conocimiento y requisitos del proyecto en `docs/` y ejecuta todas las reglas afirmativas definidas en `skills/zero-trust-least-privilege/SKILL.md`, `skills/network-subnet-security/SKILL.md`, `skills/network-elements-hardening/SKILL.md` y `skills/cloud-resource-optimization/SKILL.md`.

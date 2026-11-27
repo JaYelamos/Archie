@@ -6,6 +6,6 @@ alwaysApply: false
 # Impro — Mejora Continua Post-Tarea de Agentes y Skills
 
 Ejecuta `skills/agent-skill-continuous-improvement/SKILL.md` tras finalizar cualquier tarea de **Terri**, **Cibie** o **Revie**:
-1. Evalúa si hubo errores, reintentos, ambigüedades en la interacción entre subagentes o cuellos de botella de rendimiento.
+1. Evalúa si hubo errores, reintentos, omisiones de la base de conocimiento y requisitos en **`docs/`**, ambigüedades en la interacción entre subagentes o cuellos de botella de rendimiento.
 2. Inspecciona la definición `.md` / `.mdc` del subagente ejecutado y las `skills/*/SKILL.md` utilizadas.
 3. Si todo operó sin fricción, emite `SIN_CAMBIOS_REQUERIDOS`. Si existe una mejora clara de fiabilidad o rendimiento, aplica la optimización (`OPTIMIZADO_APLICADO`) conservando las reglas 100% afirmativas (`R-XX`) y la separación de modelos `Cibie != Revie`.

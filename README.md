@@ -32,6 +32,8 @@ Archie/
 ├── AGENTS.md                                       # Orquestación raíz universal (Antigravity, Codex, Cursor...)
 ├── CLAUDE.md                                       # Configuración del orquestador Archie en Claude Code
 ├── .roomodes                                       # Modos personalizados para Roo Code / Cline
+├── docs/                                           # Base de conocimiento y requisitos del proyecto (leída por los agentes)
+│   └── README.md
 ├── agents/                                         # Definiciones canónicas (.md) de los 5 agentes
 │   ├── archie.md
 │   ├── terri.md

@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Exporta y sincroniza la configuración multi-agente de Archie (Agentes + Skills afirmativas)
     hacia Antigravity IDE, Claude Code, Cursor, VS Code (GitHub Copilot), Roo Code y Codex.
@@ -33,10 +33,18 @@ function Sync-FileIfExternal([string]$SrcFile, [string]$DstFile) {
     Copy-Item -Path $SrcFile -Destination $DstFile -Force
 }
 
-# 1. Base canónica (AGENTS.md, agents/, skills/)
+# 1. Base canónica (AGENTS.md, docs/, agents/, skills/)
 Sync-FileIfExternal (Join-Path $SourceRoot "AGENTS.md") (Join-Path $TargetRoot "AGENTS.md")
 Sync-DirectoryContent (Join-Path $SourceRoot "agents") (Join-Path $TargetRoot "agents")
 Sync-DirectoryContent (Join-Path $SourceRoot "skills") (Join-Path $TargetRoot "skills")
+$TargetDocsDir = Join-Path $TargetRoot "docs"
+if (-not (Test-Path $TargetDocsDir)) {
+    New-Item -ItemType Directory -Path $TargetDocsDir -Force | Out-Null
+}
+$TargetDocsReadme = Join-Path $TargetDocsDir "README.md"
+if (-not (Test-Path $TargetDocsReadme)) {
+    Copy-Item -Path (Join-Path $SourceRoot "docs\README.md") -Destination $TargetDocsReadme -Force
+}
 
 $ActiveSkills = Get-ChildItem -Path (Join-Path $SourceRoot "skills") -Directory | Where-Object { $_.Name -ne "_template" }
 

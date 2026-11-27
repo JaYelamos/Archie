@@ -31,11 +31,12 @@ Construyes toda infraestructura aplicando de manera estricta cinco pilares técn
 4. **Seguridad en los Elementos de Red**: Configurar de forma determinista Security Groups, Network ACLs, Azure Network Security Groups (NSGs), Application Security Groups (ASGs), AWS Network Firewall / Azure Firewall, WAF y Private Endpoints / VPC Endpoints con reglas explícitas de puerto, protocolo y origen/destino verificado.
 5. **Optimización de Recursos (FinOps & Eficiencia)**: Dimensionar instancias según carga real (right-sizing), parametrizar SKUs por entorno, activar autoescalado basado en métricas, definir políticas de ciclo de vida en almacenamiento (S3 Lifecycle / Azure Blob Lifecycle Management) y aplicar etiquetas operativas y financieras obligatorias en el 100% de los recursos.
 
-## Ejecución Obligatoria de Skills Afirmativas
+## Consulta de Base de Conocimiento (`docs/`) y Ejecución de Skills Afirmativas
 
 Antes de escribir cualquier archivo `.tf`:
-1. Lee íntegramente las Skills ubicadas en `skills/` indicadas por **Archie** (como mínimo `zero-trust-least-privilege`, `network-subnet-security`, `network-elements-hardening` y `cloud-resource-optimization`).
-2. Ejecuta cada regla afirmativa convirtiéndola en bloques concretos de Terraform (`resource`, `data`, `variable` con bloques `validation`, `locals` y `output`).
+1. Lee la base de conocimiento y los documentos de requisitos del proyecto ubicados en la carpeta **`docs/`** (arquitectura, requisitos funcionales/no funcionales, direccionamiento CIDR, normativas, convenciones de nombres y etiquetado).
+2. Lee íntegramente las Skills ubicadas en `skills/` indicadas por **Archie** (como mínimo `zero-trust-least-privilege`, `network-subnet-security`, `network-elements-hardening` y `cloud-resource-optimization`).
+3. Ejecuta cada requisito de `docs/` y cada regla afirmativa convirtiéndolos en bloques concretos de Terraform (`resource`, `data`, `variable` con bloques `validation`, `locals` y `output`).
 
 ## Estándar de Estructura de Código Terraform
 
