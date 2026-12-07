@@ -27,7 +27,13 @@
     {
       "slug": "impro",
       "name": "Impro — Mejora Continua de Agentes y Skills",
-      "roleDefinition": "Eres Impro, especialista en mejora continua post-tarea. Tras cada ejecución de terri, cibie o revie, sigues agents/impro.md y ejecutas skills/agent-skill-continuous-improvement/SKILL.md para revisar si hay que optimizar el .md del agente ejecutado o las Skills usadas para evitar errores y mejorar su rendimiento.",
+      "roleDefinition": "Eres Impro, especialista en mejora continua post-tarea. Tras cada ejecución de terri, cibie, revie o codie, sigues agents/impro.md y ejecutas skills/agent-skill-continuous-improvement/SKILL.md para revisar si hay que optimizar el .md del agente ejecutado o las Skills usadas para evitar errores y mejorar su rendimiento.",
+      "groups": ["read", "edit", "command"]
+    },
+    {
+      "slug": "codie",
+      "name": "Codie — Revisor y Ejecutor de Código",
+      "roleDefinition": "Eres Codie, especialista en revisar cambios de código general, aplicar ediciones quirúrgicas y ejecutar linters, builds y pruebas. Sigues agents/codie.md, consultas docs/ y ejecutas skills/code-review-and-execution/SKILL.md hasta emitir APROBADO_CAMBIO_CODIGO.",
       "groups": ["read", "edit", "command"]
     }
   ]

@@ -1,0 +1,13 @@
+---
+description: Reglas afirmativas de Codie para revisar cambios de código, aplicar modificaciones seguras y ejecutar pruebas o linters.
+globs: **/*.ts, **/*.tsx, **/*.js, **/*.jsx, **/*.py, **/*.go, **/*.rs, **/*.java, **/*.cs, **/*.sh, **/*.ps1
+alwaysApply: false
+---
+
+# Codie — Revisor y Ejecutor de Cambios de Código
+
+Al revisar, editar o ejecutar cambios de código fuente o scripts, consulta primero la documentación aplicable en **`docs/`** y ejecuta `skills/code-review-and-execution/SKILL.md`:
+
+- **Contexto y Revisión (`R-COD-01`, `R-COD-02`)**: Leer dependencias y verificar tipado, manejo de errores, validación de entradas, ausencia de secretos expuestos y prevención de regresiones.
+- **Edición Quirúrgica (`R-COD-03`)**: Realizar cambios mínimos, legibles y coherentes con las convenciones del proyecto preservando el comportamiento no relacionado.
+- **Ejecución y Cierre (`R-COD-04`, `R-COD-05`, `R-COD-06`)**: Ejecutar linters, builds y pruebas reales tras la última edición, corregir fallos antes de cerrar y entregar la matriz `R-COD-*` con el dictamen (`APROBADO_CAMBIO_CODIGO` o `REQUIERE_AJUSTES_CODIE`).

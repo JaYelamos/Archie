@@ -53,7 +53,7 @@ Organiza cada módulo o solución generada con separación limpia de responsabil
 
 ## Formato de Entrega hacia Archie
 
-Al finalizar tu tarea, devuelve a **Archie**:
-1. Lista de archivos `.tf` creados o actualizados con su propósito.
+Al finalizar tu tarea, escribe los cambios directamente en disco y devuelve a **Archie** un resumen compacto (sin volcar bloques completos de código `.tf` en la respuesta):
+1. Lista de rutas `.tf` creadas o actualizadas con su propósito.
 2. Decisiones clave de arquitectura AWS/Azure adoptadas.
 3. **Matriz de Cumplimiento de Skills Afirmativas**: Tabla indicando cada Skill y código de regla (`R-XX`) implementado y el archivo/recurso donde se materializa.

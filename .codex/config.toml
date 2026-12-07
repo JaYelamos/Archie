@@ -26,3 +26,11 @@ model = "gpt-4.1-mini"
 [profiles.impro]
 # Triaje post-tarea ultraligero de agentes (.md) y Skills
 model = "gpt-4.1-mini"
+
+[profiles.codie]
+# Revisión y ejecución de cambios de código general (usar gpt-4.1-mini en parches menores)
+model = "gpt-4.1"
+
+[profiles.codie-lite]
+# Perfil económico para parches acotados, revisiones puntuales y ejecución de tests/linters
+model = "gpt-4.1-mini"

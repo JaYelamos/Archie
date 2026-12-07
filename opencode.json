@@ -15,7 +15,7 @@
   },
   "agent": {
     "archie": {
-      "description": "Orquestador central ligero (Archie) que lee docs/, clasifica dificultad y coordina @terri, @terri-lite, @cibie, @revie e @impro.",
+      "description": "Orquestador central ligero (Archie) que lee docs/, clasifica dificultad y coordina @terri, @terri-lite, @codie, @codie-lite, @cibie, @revie e @impro.",
       "mode": "primary",
       "model": "google/gemini-2.5-flash",
       "temperature": 0.1,
@@ -74,6 +74,28 @@
     },
     "impro": {
       "description": "Especialista ultraligero en mejora continua post-tarea que revisa y optimiza los .md de agentes y SKILL.md usadas.",
+      "mode": "subagent",
+      "model": "google/gemini-2.5-flash",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "deny"
+      }
+    },
+    "codie": {
+      "description": "Especialista en revisar cambios de codigo general, aplicar ediciones seguras y ejecutar linters, builds y pruebas.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-5",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "webfetch": "allow"
+      }
+    },
+    "codie-lite": {
+      "description": "Variante ligera y economica de Codie para parches acotados, revisiones puntuales y ejecucion de linters o tests.",
       "mode": "subagent",
       "model": "google/gemini-2.5-flash",
       "temperature": 0.1,

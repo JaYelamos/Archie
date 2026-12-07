@@ -21,6 +21,7 @@ Todas las reglas de este catálogo expresan **en modo afirmativo e imperativo po
 5. [`iac-static-security-analysis`](./iac-static-security-analysis/SKILL.md): Fijación de versiones, estado remoto cifrado, `terraform fmt/validate`, escaneo de seguridad estático y registro del modelo analítico para **Cibie** (`R-ANA-01` a `R-ANA-06`).
 6. [`execution-procedure-audit`](./execution-procedure-audit/SKILL.md): Certificación de independencia de modelos (`Revie != Cibie`), verificación en disco del cierre de hallazgos y autorización ejecutiva hacia **Archie** (`R-AUD-01` a `R-AUD-06`).
 7. [`agent-skill-continuous-improvement`](./agent-skill-continuous-improvement/SKILL.md): Diagnóstico post-tarea de interacciones entre subagentes, prevención de errores y optimización de rendimiento en archivos `.md` de agentes y `SKILL.md` para **Impro** (`R-IMP-01` a `R-IMP-06`).
+8. [`code-review-and-execution`](./code-review-and-execution/SKILL.md): Revisión de cambios de código, edición quirúrgica y ejecución verificada de linters, builds y pruebas para **Codie** (`R-COD-01` a `R-COD-06`).
 
 ## Cómo Crear Nuevas Skills
 
